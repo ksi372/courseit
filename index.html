@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Course Registration</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <h1>University Course Registration</h1>
+    <nav id="nav" class="hidden">
+      <span id="roleBadge" class="badge"></span>
+      <button id="navStudent" class="nav-btn hidden">Student</button>
+      <button id="navTeacher" class="nav-btn hidden">Teacher</button>
+      <button id="navAdmin" class="nav-btn hidden">Admin</button>
+      <button id="resetData" class="nav-btn secondary">Reset Data</button>
+      <button id="logoutBtn" class="nav-btn danger">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Login View -->
+    <section id="viewLogin" class="card">
+      <h2>Login</h2>
+      <form id="loginForm" class="form-grid">
+        <label>Email<input type="email" id="loginEmail" required></label>
+        <label>Password<input type="password" id="loginPassword" required></label>
+        <button type="submit" class="primary">Login</button>
+      </form>
+      <details>
+        <summary>Demo accounts</summary>
+        <ul>
+          <li>Admin: admin@uni.edu / admin123</li>
+          <li>Teacher: taylor@uni.edu / teacher123</li>
+          <li>Student: sam@uni.edu / student123</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Student View -->
+    <section id="viewStudent" class="hidden">
+      <div class="grid two">
+        <div class="card">
+          <h2>Course Catalog</h2>
+          <div id="catalogList" class="list"></div>
+        </div>
+        <div class="card">
+          <h2>Your Timetable</h2>
+          <div id="timetable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher View -->
+    <section id="viewTeacher" class="hidden">
+      <div class="grid two">
+        <div class="card">
+          <h2>Your Sections</h2>
+          <div id="teacherSections" class="list"></div>
+        </div>
+        <div class="card">
+          <h2>Enrolled Students</h2>
+          <div id="sectionStudents" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="viewAdmin" class="hidden">
+      <div class="grid three">
+        <div class="card">
+          <h2>Users</h2>
+          <form id="createUserForm" class="form-grid">
+            <label>Name<input id="userName" required></label>
+            <label>Email<input id="userEmail" type="email" required></label>
+            <label>Password<input id="userPassword" type="password" required></label>
+            <label>Role
+              <select id="userRole" required>
+                <option value="student">student</option>
+                <option value="teacher">teacher</option>
+                <option value="admin">admin</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Add User</button>
+          </form>
+          <div id="usersList" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Courses</h2>
+          <form id="createCourseForm" class="form-grid">
+            <label>Code<input id="courseCode" required></label>
+            <label>Title<input id="courseTitle" required></label>
+            <label>Credits<input id="courseCredits" type="number" min="1" max="6" value="3" required></label>
+            <button class="primary" type="submit">Add Course</button>
+          </form>
+          <div id="coursesList" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Sections</h2>
+          <form id="createSectionForm" class="form-grid">
+            <label>Course<select id="sectionCourse" required></select></label>
+            <label>Teacher<select id="sectionTeacher" required></select></label>
+            <label>Day<select id="sectionDay" required>
+              <option value="1">Mon</option>
+              <option value="2">Tue</option>
+              <option value="3">Wed</option>
+              <option value="4">Thu</option>
+              <option value="5">Fri</option>
+            </select></label>
+            <label>Start<input id="sectionStart" type="time" required></label>
+            <label>End<input id="sectionEnd" type="time" required></label>
+            <label>Room<input id="sectionRoom"></label>
+            <button class="primary" type="submit">Add Section</button>
+          </form>
+          <div id="sectionsList" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">Front-end only demo (data stored in your browser)</footer>
+  <script src="app.js"></script>
+  <script>
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      window.App.init();
+    });
+  </script>
+</body>
+</html>
+
+
